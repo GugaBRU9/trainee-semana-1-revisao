@@ -12,6 +12,8 @@ Acesse o conteúdo formatado online: **[trainee-kanban](https://pijunior-trainee
 
 Você **não** deve alterar os arquivos dentro de `docs/` (material didático). Todas as suas entregas ficam isoladas na sua pasta pessoal em `entregas/`.
 
+O passo a passo com prints, o modelo da nota e os critérios estão em [**como entregar**](https://pijunior-trainee.github.io/trainee-kanban/semana-01/entrega/). Abaixo vai o resumo. Primeira vez com fork e Pull Request? Faça antes o [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
+
 ### Padrão de entregas
 
 | Item | Padrão |
@@ -27,12 +29,14 @@ Você **não** deve alterar os arquivos dentro de `docs/` (material didático). 
 ### Passo a passo
 
 1. **Faça um Fork** deste repositório para a sua conta pessoal do GitHub.
-2. **Clone o seu fork** e crie uma branch para o módulo que vai entregar:
+2. **Clone o seu fork**, uma vez só, e aponte para o repositório oficial. A cada módulo, crie a branch a partir dele:
 
    ```bash
-   git clone https://github.com/<seu-usuario>/trainee-kanban.git
+   git clone git@github.com:<seu-usuario>/trainee-kanban.git
    cd trainee-kanban
-   git switch -c feat/kanban-m01-<seu-nome>
+   git remote add upstream git@github.com:Pijunior-TRAINEE/trainee-kanban.git
+   git fetch upstream
+   git switch -c feat/kanban-m01-<seu-nome> upstream/main
    ```
 
 3. **Crie a estrutura da sua entrega** dentro de `entregas/<seu-nome>/kanban/modulo-0X/`:
@@ -66,10 +70,10 @@ Você **não** deve alterar os arquivos dentro de `docs/` (material didático). 
 | Critério | Em desenvolvimento | Adequado | Excelente |
 |---|---|---|---|
 | **Funciona** | Não atende aos critérios de pronto | Atende aos critérios de pronto | Atende e trata casos especiais |
-| **Entendimento** | Descreve *o que* fez | Explica *por que* fez | Compara alternativas e justifica |
+| **Entendimento** | Descreve *o que* fez | Explica *por que* fez | Compara alternativas e justifica a escolha |
 | **Pesquisa** | Sem fontes ou fontes fracas | Fontes relevantes citadas | Fontes variadas, comparadas e testadas |
-| **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, com erros e aprendizados |
-| **Autonomia** | Dependeu de ajuda para avançar | Pediu ajuda após tentar e registrar | Resolveu sozinho e ajudou outros |
+| **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, organizada e com erros e aprendizados |
+| **Autonomia** | Dependeu de ajuda para avançar | Pediu ajuda depois de tentar e registrar o que tentou | Resolveu sozinho e ajudou outros |
 
 ### Rodar a documentação localmente (com uv)
 

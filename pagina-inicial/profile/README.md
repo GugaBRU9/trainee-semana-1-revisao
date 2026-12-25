@@ -8,7 +8,7 @@ Aqui ficam as trilhas, os desafios e os projetos da sua formação em engenharia
 
 > Não esperamos que você saiba tudo. Esperamos que tenha curiosidade para descobrir.
 
-**Acabou de chegar?** Faça o [nivelamento inicial](#nivelamento-inicial), leia [como entregar](#como-entregar) e comece pela primeira trilha da [jornada](#nossa-jornada).
+**Acabou de chegar?** Faça o [nivelamento inicial](#nivelamento-inicial), leia [como entregar](#como-entregar) e comece pela trilha de **Git**, a primeira da [jornada](#nossa-jornada).
 
 **Tem uma dúvida, ideia ou reclamação?** Use o [fórum da turma](https://github.com/orgs/Pijunior-TRAINEE/discussions). Veja [como participar](#fórum-da-turma).
 
@@ -27,6 +27,8 @@ Antes da primeira trilha, prepare seu computador com os guias da [**Pi lib**](ht
 >
 > Em Linux ou macOS, pule a etapa 1.
 
+**Comece pelo [guia visual de instalação](https://pijunior-ufmg.github.io/pi-lib/tools/instalacao-visual/).** Ele mostra as oito etapas em uma página só, com os comandos para copiar e um print por passo. A tabela serve para conferir e traz o guia completo de cada etapa, para quando algo der errado ou você quiser entender melhor.
+
 Siga a ordem. Se já domina uma etapa, confira apenas a última coluna.
 
 | Etapa | Guia | Pronto quando |
@@ -38,9 +40,12 @@ Siga a ordem. Se já domina uma etapa, confira apenas a última coluna.
 | 5 | [Conectar ao GitHub](https://pijunior-ufmg.github.io/pi-lib/tools/conexao-HTTPS-vs-SSH/) com chave SSH | `ssh -T git@github.com` responde com o seu usuário |
 | 6 | **Primeiro Pull Request** no [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino) | Seu PR aparece como **Merged** |
 | 7 | [Python com uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/), seções 5 a 7 | `uv --version` mostra a versão instalada |
-| 8 | [Docker](https://pijunior-ufmg.github.io/pi-lib/tools/docker/) e [instalação no Ubuntu](https://docs.docker.com/engine/install/ubuntu/) (no macOS, use o [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/)) | `docker run hello-world` e `docker compose version` funcionam |
+| 8 | [Docker](https://pijunior-ufmg.github.io/pi-lib/tools/docker/) (no macOS, use o [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/)) | `docker run hello-world` e `docker compose version` funcionam |
 
 **Está começando a programar?** Leia também [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/) e [Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/), e faça os [exercícios de nivelamento](https://pijunior-trainee.github.io/trainee-python/nivelamento/). Eles usam um notebook no navegador; veja como funciona em [Notebooks Jupyter](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/).
+
+> [!IMPORTANT]
+> **A etapa 6 é obrigatória antes da primeira trilha.** Todas as trilhas são entregues por fork e Pull Request, inclusive a de Git. O pi-treino explica essas palavras e guia você pelo caminho uma vez, sem valer nota.
 
 Travou na instalação? Isso é comum. Anote o comando e a mensagem de erro, e siga a [escada de ajuda](#como-lidar-com-um-problema).
 
@@ -52,11 +57,24 @@ São quatro semanas de fundamentos e duas de projeto final, entre janeiro e o in
 
 | Semana | Trilhas | O que você aprende |
 |---|---|---|
-| 1 | Nivelamento, Kanban, Git e GitHub | Preparar o ambiente, organizar o trabalho e colaborar em código |
+| 1 | Nivelamento, Git, GitHub e Kanban, **nesta ordem** | Preparar o ambiente, colaborar em código e organizar o trabalho |
 | 2 | Python e SQL | Coletar, validar, guardar e consultar dados |
 | 3 | Dados e Web | Analisar dados, criar painéis e entender como a web funciona |
 | 4 | IA e Web | Construir e testar uma solução com IA, e conectar sistemas |
 | 5 e 6 | Projeto final | Resolver um problema em equipe, do backlog à demonstração |
+
+**A semana 1, passo a passo.** Cada etapa usa o que a anterior ensinou:
+
+```mermaid
+flowchart TB
+    N[Nivelamento<br/>WSL, terminal, VS Code, Git e chave SSH] --> T[pi-treino<br/>seu primeiro fork e Pull Request]
+    T --> P[Python com uv e Docker<br/>fecha o nivelamento]
+    P --> G[Trilha de Git<br/>commits, branches e conflitos no seu computador]
+    G --> H[Trilha de GitHub<br/>issues, Pull Requests e revisão em equipe]
+    H --> K[Trilha de Kanban<br/>organizar o trabalho do time]
+```
+
+O Python aparece pela primeira vez no exercício final de GitHub, e o Docker, na semana 2.
 
 **Cada pessoa tem um ritmo.** Quem já domina o conteúdo de uma trilha pode pedir dispensa ao mentor antes de começá-la. A dispensa depende de uma entrevista curta, com perguntas sobre a trilha e um pequeno desafio prático. Não é uma prova: se não der, você faz a trilha normalmente.
 
@@ -90,9 +108,9 @@ Leia o conteúdo no **site** e use o **repositório** para entregar.
 
 | Trilha | Conteúdo | Acesso |
 |---|---|---|
-| **Kanban** | Metodologia ágil, Scrum e gestão de tarefas | [Site](https://pijunior-trainee.github.io/trainee-kanban/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-kanban) |
 | **Git** | Commits, branches e resolução de conflitos | [Site](https://pijunior-trainee.github.io/trainee-git/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-git) |
 | **GitHub** | Issues, Pull Requests e revisão de código | [Site](https://pijunior-trainee.github.io/trainee-github/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-github) |
+| **Kanban** | Metodologia ágil, Scrum e gestão de tarefas | [Site](https://pijunior-trainee.github.io/trainee-kanban/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-kanban) |
 | **Python** | Fundamentos, APIs e validação de dados | [Site](https://pijunior-trainee.github.io/trainee-python/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-python) |
 | **SQL** | Consultas, modelagem e integração com Python | [Site](https://pijunior-trainee.github.io/trainee-SQL/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-SQL) |
 | **Dados** | Pandas, visualização, base de estatística e Streamlit | [Site](https://pijunior-trainee.github.io/trainee-dados/) · [Repositório](https://github.com/Pijunior-TRAINEE/trainee-dados) |
@@ -120,7 +138,7 @@ As trilhas cobrem os fundamentos. O aprofundamento fica na [Pi lib](https://piju
 
 ## Como entregar
 
-1. Faça um **fork** do repositório da trilha. Se ainda não fez isso, pratique antes no [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino) ou veja [como criar um fork](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo).
+1. Faça um **fork** do repositório da trilha. Se ainda não fez isso, faça antes o [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino). Para relembrar, veja [como criar um fork](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo).
 2. Clone o seu fork e crie uma **branch** para a entrega.
 3. Trabalhe apenas na sua pasta, dentro de `entregas/`.
 4. Abra um **Pull Request** para a `main` do repositório oficial.

@@ -2,36 +2,22 @@
 
 Bem-vindo ao trainee de Metodologia Ágil e Kanban da diretoria de Projetos da Pi Júnior. O objetivo não é te formar especialista em cada ferramenta, e sim ajudar você a ser uma pessoa investigativa, autodidata e inovadora, que procura e aprende ferramentas novas por conta própria.
 
+!!! info "A terceira trilha da semana 1"
+    A ordem é **nivelamento → Git → GitHub → Kanban**. Faça antes as trilhas de [Git](https://pijunior-trainee.github.io/trainee-git/) e de [GitHub](https://pijunior-trainee.github.io/trainee-github/): aqui você entrega por Pull Request e monta o seu quadro no GitHub.
+
 ## Como cada módulo funciona
 
-Todo módulo tem o mesmo formato, para você aprender a aprender e não apenas a seguir instruções:
+Todo módulo tem o mesmo formato nas três trilhas da semana 1 (Git, GitHub e Kanban):
 
-1. **Mapa do conceito:** o que é e por que importa na Pi Júnior.
-2. **Mínimo para começar:** só o essencial, com referências curadas.
-3. **Desafio aberto:** enunciado com pistas, sem solução passo a passo.
-4. **Pergunta de pesquisa:** um ponto a ser descoberto de forma independente.
-5. **Entregável documentado:** uma nota curta de aprendizado, versionada no repositório e entregue por Pull Request.
+1. **O mapa:** a ideia em um diagrama ou uma tabela, por que ela importa na Pi Júnior, o que ler e um autoteste.
+2. **Na prática,** quando há ferramenta: as telas, com um print nos pontos-chave.
+3. **Desafio:** enunciado com pistas, sem solução passo a passo.
+4. **Pergunta de pesquisa:** um ponto para você descobrir por conta própria.
+5. **Entrega:** uma nota curta de aprendizado, enviada por Pull Request.
 
-## Como entregar os módulos
+## Como entregar
 
-Cada módulo rende um **entregável que você mesmo cria** — uma **nota em Markdown** com a reflexão e as
-respostas, mais os artefatos do desafio (diagnóstico, quadro, prints ou exports). **Não há arquivo pronto para
-baixar:** você tem autonomia para produzir e organizar o conteúdo, documentando o raciocínio e não apenas o
-resultado.
-
-A entrega vai para uma pasta própria dentro de `entregas/`, no seu fork do repositório:
-
-```text
-entregas/<seu-nome>/kanban/modulo-0X/
-├── docs/nota-m0X.md       # sua nota de aprendizado (você cria)
-├── src/                   # código, se o desafio tiver
-├── entregaveis/          # diagnóstico, quadro, prints ou exports
-└── README.md             # como reproduzir a entrega
-```
-
-- O caminho exato da pasta e o título do Pull Request estão no **final de cada módulo**.
-- **Nunca edite** os arquivos de `docs/`.
-- O passo a passo de Fork, commit e Pull Request está no `README.md` do repositório.
+Cada módulo rende uma entrega que **você mesmo cria** (a nota e os artefatos do desafio, como diagnóstico, quadro ou prints), na sua pasta em `entregas/`, por Pull Request. Você tem autonomia para organizar o conteúdo, documentando o raciocínio e não só o resultado. O passo a passo, o modelo da nota e os critérios estão em [como entregar](semana-01/entrega.md). Nunca edite os arquivos de `docs/`.
 
 ## Escada de ajuda
 
@@ -46,3 +32,7 @@ Ao travar, percorra a escada na ordem e registre suas dúvidas:
 ## Por onde começar
 
 - [Semana 1: Metodologia Ágil e Kanban](semana-01/index.md)
+
+## Sobre as imagens
+
+Os prints do GitHub são capturas do próprio site, em dezembro de 2026, em um quadro de exemplo. Os da página "como entregar" são adaptados da [documentação do GitHub](https://docs.github.com/pt), © GitHub, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com marcações nossas.

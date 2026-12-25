@@ -9,6 +9,7 @@ theme:
   features:
     - navigation.sections
     - navigation.top
+    - navigation.footer
     - content.code.copy
 markdown_extensions:
   - admonition
@@ -18,19 +19,24 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
   - Início: index.md
   - Semana 1 - Metodologia Ágil e Kanban:
       - Visão geral: semana-01/index.md
-      - "Fundamentos do Ágil": semana-01/modulo-01-fundamentos-do-agil.md
-      - "Scrum: papéis, eventos e artefatos": semana-01/modulo-02-scrum-papeis-eventos-artefatos.md
-      - "Kanban na prática": semana-01/modulo-03-kanban-na-pratica.md
-      - "Unindo Scrum e Kanban": semana-01/modulo-04-unindo-scrum-e-kanban.md
-      - "Do pedido do cliente ao backlog": semana-01/modulo-05-do-pedido-ao-backlog.md
-      - "Exercício final: simulação Pijunópolis": semana-01/modulo-06-simulacao-pijunopolis.md
+      - "1. Fundamentos do Ágil": semana-01/modulo-01-fundamentos-do-agil.md
+      - "2. Scrum: papéis, eventos e artefatos": semana-01/modulo-02-scrum-papeis-eventos-artefatos.md
+      - "3. Kanban na prática": semana-01/modulo-03-kanban-na-pratica.md
+      - "4. Unindo Scrum e Kanban": semana-01/modulo-04-unindo-scrum-e-kanban.md
+      - "5. Do pedido do cliente ao backlog": semana-01/modulo-05-do-pedido-ao-backlog.md
+      - "6. Exercício final: Pijunópolis": semana-01/modulo-06-simulacao-pijunopolis.md
+  - "Como entregar e modelo da nota": semana-01/entrega.md
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG
