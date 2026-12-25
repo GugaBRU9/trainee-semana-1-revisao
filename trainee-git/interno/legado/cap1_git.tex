@@ -1,0 +1,803 @@
+\documentclass[11pt,a4paper]{report}
+
+% ------------------------------------------------------------
+%  Pacotes
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{amssymb}
+
+% ------------------------------------------------------------
+%  Identidade visual (azul Pi jr)
+% ------------------------------------------------------------
+\definecolor{piblue}{HTML}{0B3D91}
+\definecolor{pilight}{HTML}{E8EEF9}
+\definecolor{pigray}{HTML}{F4F4F6}
+\definecolor{pigreen}{HTML}{1B7F3B}
+\definecolor{pired}{HTML}{B3261E}
+\definecolor{piorange}{HTML}{C76A00}
+
+\hypersetup{colorlinks=true,linkcolor=piblue,urlcolor=piblue,
+  pdftitle={Módulo de Documentação -- Pi jr},pdfauthor={Pi jr}}
+
+% Títulos
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{piblue}}
+  {\Large Capítulo \thechapter}{0.5ex}{\Huge}
+\titleformat{\section}{\normalfont\Large\bfseries\color{piblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{piblue!80!black}}{\thesubsection}{0.8em}{}
+
+% Cabeçalho e rodapé
+\setlength{\headheight}{22pt}
+\emergencystretch=3em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{piblue}\textbf{Pi jr} -- Módulo de Documentação}
+\fancyhead[R]{\small\color{piblue}\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{piblue}\leaders\hrule height \headrulewidth\hfill}}
+
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+% ------------------------------------------------------------
+%  Listagens de código / terminal
+% ------------------------------------------------------------
+\lstdefinestyle{terminal}{
+  language={},
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{pigray},
+  frame=single,
+  rulecolor=\color{piblue!50},
+  framesep=6pt,
+  xleftmargin=6pt, xrightmargin=6pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true
+}
+\lstdefinestyle{pycode}{
+  style=terminal,
+  language=Python,
+  keywordstyle=\color{piblue}\bfseries,
+  commentstyle=\color{pigreen}\itshape,
+  stringstyle=\color{piorange}
+}
+\lstdefinestyle{pseudo}{
+  style=terminal,
+  morekeywords={INICIO,FIM,LEIA,ESCREVA,SE,ENTAO,SENAO,FIMSE,PARA,EM,FACA,FIMPARA,ENQUANTO,FIMENQUANTO,FUNCAO,FIMFUNCAO,RETORNE},
+  keywordstyle=\color{piblue}\bfseries
+}
+\lstset{style=terminal}
+\lstdefinestyle{inl}{basicstyle=\ttfamily\color{piblue!90!black},upquote=true}
+\newcommand{\cmd}[1]{\texttt{\textcolor{piblue!90!black}{#1}}}
+
+% ------------------------------------------------------------
+%  Caixas didáticas
+% ------------------------------------------------------------
+\newtcolorbox{ideia}{
+  enhanced, breakable, colback=pilight, colframe=piblue,
+  fonttitle=\bfseries, title={Ideia central},
+  boxrule=0.6pt, left=8pt, right=8pt, top=4pt, bottom=4pt
+}
+\newtcolorbox{dica}{
+  enhanced, breakable, colback=green!5, colframe=pigreen,
+  fonttitle=\bfseries, title={Dica},
+  boxrule=0.6pt, left=8pt, right=8pt, top=4pt, bottom=4pt
+}
+\newtcolorbox{atencao}{
+  enhanced, breakable, colback=red!4, colframe=pired,
+  fonttitle=\bfseries, title={Atenção},
+  boxrule=0.6pt, left=8pt, right=8pt, top=4pt, bottom=4pt
+}
+\newtcolorbox{pratica}[1]{
+  enhanced, breakable, colback=white, colframe=piblue,
+  fonttitle=\bfseries, title={Guia prático: #1},
+  boxrule=1pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  coltitle=white, colbacktitle=piblue
+}
+
+% ------------------------------------------------------------
+%  Capa
+% ------------------------------------------------------------
+\begin{document}
+\setcounter{chapter}{0}
+
+\chapter{Fundamentos de Git}
+
+\section*{Objetivo do capítulo}
+\addcontentsline{toc}{section}{Objetivo do capítulo}
+
+Ao final deste capítulo, você será capaz de:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item explicar o que é controle de versão e por que usamos Git;
+  \item instalar e configurar o Git no seu computador;
+  \item criar um repositório local e acompanhar o estado dos arquivos;
+  \item registrar alterações com \emph{commits} e consultar o histórico;
+  \item trabalhar com \emph{branches} (ramificações) e uni-las com \emph{merge};
+  \item resolver um conflito básico de \emph{merge}.
+\end{itemize}
+
+\textbf{Pré-requisitos:} saber abrir um terminal (Prompt de Comando/PowerShell no Windows, Terminal no macOS e Linux) e navegar entre pastas com \cmd{cd}. Nenhum conhecimento prévio de Git é necessário.
+
+% ------------------------------------------------------------
+\section{O que é Git e por que utilizamos?}
+
+\begin{ideia}
+\textbf{Git é um sistema de controle de versão}: um programa que guarda o histórico completo de um projeto, permitindo voltar no tempo, comparar versões e trabalhar em paralelo sem que ninguém sobrescreva o trabalho do outro.
+\end{ideia}
+
+\subsection{Uma analogia}
+
+Pense em um videogame com \emph{pontos de salvamento}. Antes de enfrentar um chefe difícil, você salva o jogo; se algo der errado, carrega o último \textit{save} e tenta de novo. O Git faz o mesmo com o seu projeto: cada \textbf{commit} é um ponto de salvamento, com data, autor e uma mensagem explicando o que mudou. A diferença é que, no Git, você pode ter \emph{vários caminhos de história ao mesmo tempo} (as branches), e depois juntá-los.
+
+\subsection{Que problemas o Git resolve?}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Histórico:} ``Quando o scraper parou de funcionar?'' Com Git, você vê exatamente qual alteração introduziu o problema.
+  \item \textbf{Segurança para experimentar:} você pode testar uma ideia nova (por exemplo, trocar a biblioteca do chatbot) sem medo de estragar a versão que funciona.
+  \item \textbf{Trabalho em equipe:} duas pessoas podem alterar o mesmo projeto ao mesmo tempo e depois combinar o resultado.
+  \item \textbf{Rastreabilidade:} cada mudança tem autor, data e justificativa, o que é essencial para um cliente que pergunta ``o que vocês mudaram desde a última entrega?''.
+\end{itemize}
+
+\subsection{Git não é GitHub}
+
+Esta é a confusão mais comum de quem está começando:
+
+\begin{center}
+\begin{tabular}{@{}p{3cm}p{10cm}@{}}
+\toprule
+\textbf{Git} & Programa que roda \emph{no seu computador} e controla as versões. Funciona sem internet. \\
+\textbf{GitHub} & Serviço \emph{na internet} que hospeda repositórios Git e facilita a colaboração (outros serviços parecidos: GitLab e Bitbucket). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Neste capítulo, trabalharemos \textbf{somente com Git local}. Compartilhar o código com a equipe por meio de um serviço remoto vem depois.
+
+\subsection{As três áreas do Git}
+
+Para entender qualquer comando, você precisa conhecer o caminho que uma alteração percorre. Todo projeto Git tem três ``lugares'':
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=piblue, fill=pilight, rounded corners, minimum width=3.6cm, minimum height=1.4cm, align=center, thick},
+  arr/.style={-{Stealth[length=3mm]}, thick, color=piblue}
+]
+  \node[box] (wd) {\textbf{Diretório de trabalho}\\{\small seus arquivos}};
+  \node[box, right=2cm of wd] (st) {\textbf{Área de preparação}\\{\small \textit{staging area}}};
+  \node[box, right=2cm of st] (rp) {\textbf{Repositório}\\{\small histórico de commits}};
+  \draw[arr] (wd) -- node[above]{\cmd{git add}} (st);
+  \draw[arr] (st) -- node[above]{\cmd{git commit}} (rp);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Diretório de trabalho:} a pasta do projeto, com os arquivos que você edita normalmente.
+  \item \textbf{Área de preparação (\textit{staging area}):} uma ``sala de espera'' onde você escolhe \emph{quais} alterações vão entrar no próximo commit.
+  \item \textbf{Repositório:} o histórico permanente, formado pelos commits já registrados.
+\end{enumerate}
+
+\begin{dica}
+Pense na área de preparação como a \emph{mala} que você arruma antes de viajar. O \cmd{git add} coloca itens na mala; o \cmd{git commit} fecha a mala e a despacha. Isso permite que você altere cinco arquivos, mas registre apenas dois deles em um commit, mantendo o histórico organizado.
+\end{dica}
+
+% ------------------------------------------------------------
+\section{Instalação e configuração inicial}
+
+\subsection{Instalando o Git}
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{11cm}@{}}
+\toprule
+\textbf{Sistema} & \textbf{Como instalar} \\
+\midrule
+Windows & Baixe o instalador em \url{https://git-scm.com/downloads} e avance mantendo as opções padrão. Ele instala também o \textit{Git Bash}, um terminal pronto para uso. \\
+macOS & No Terminal, execute \cmd{xcode-select --install} ou, se usar o Homebrew, \cmd{brew install git}. \\
+Linux (Debian/Ubuntu) & \cmd{sudo apt update \&\& sudo apt install git} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Para confirmar que a instalação funcionou, abra um terminal novo e execute:
+
+\begin{lstlisting}
+$ git --version
+git version 2.43.0
+\end{lstlisting}
+
+O número da versão pode ser diferente; o importante é que o comando seja reconhecido.
+
+\subsection{Configuração inicial}
+
+O Git registra \emph{quem} fez cada commit. Por isso, antes de usá-lo pela primeira vez, informe seu nome e e-mail. Isso é feito \textbf{uma única vez} por computador:
+
+\begin{lstlisting}
+git config --global user.name "Seu Nome"
+git config --global user.email "seu.email@exemplo.com"
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"
+\end{lstlisting}
+
+O que cada linha faz:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \cmd{user.name} e \cmd{user.email}: sua identidade, que aparecerá em todos os seus commits. Use o mesmo e-mail da sua conta no GitHub, caso tenha uma.
+  \item \cmd{init.defaultBranch main}: define \texttt{main} como o nome da branch principal dos novos repositórios.
+  \item \cmd{core.editor}: o editor que o Git abre quando precisa de um texto seu (por exemplo, uma mensagem de commit longa). O exemplo usa o VS Code; omita a linha se preferir o padrão.
+\end{itemize}
+
+Para conferir tudo o que foi configurado:
+
+\begin{lstlisting}
+git config --list
+\end{lstlisting}
+
+\begin{atencao}
+A opção \cmd{--global} grava a configuração para o seu usuário no computador inteiro. Em computadores compartilhados, use o nome e o e-mail corretos, pois ficam gravados no histórico para sempre.
+\end{atencao}
+
+% ------------------------------------------------------------
+\section{Repositórios locais}
+
+Um \textbf{repositório} é uma pasta de projeto que o Git está acompanhando. Para transformar qualquer pasta em um repositório, entre nela pelo terminal e execute:
+
+\begin{lstlisting}
+git init
+\end{lstlisting}
+
+Esse comando cria dentro da pasta um diretório oculto chamado \texttt{.git}, que guarda todo o histórico e as configurações do projeto.
+
+\begin{atencao}
+Nunca apague nem edite manualmente a pasta \texttt{.git}. Se ela for removida, o projeto continua existindo, mas \emph{todo o histórico é perdido}.
+\end{atencao}
+
+\subsection{Os estados de um arquivo}
+
+O comando mais usado do Git é o \cmd{git status}, que mostra a situação atual do projeto. Cada arquivo está sempre em um destes estados:
+
+\begin{center}
+\begin{tabular}{@{}p{3.3cm}p{10.2cm}@{}}
+\toprule
+\textbf{Estado} & \textbf{Significado} \\
+\midrule
+\textit{Untracked} (não rastreado) & Arquivo novo, que o Git ainda não conhece. \\
+\textit{Modified} (modificado) & Arquivo já conhecido que foi alterado, mas a alteração ainda não foi preparada. \\
+\textit{Staged} (preparado) & Alteração marcada com \cmd{git add}, pronta para entrar no próximo commit. \\
+\textit{Committed} (registrado) & Alteração já gravada no histórico. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[
+  st/.style={draw=piblue, fill=pilight, rounded corners, minimum width=2.6cm, minimum height=1cm, align=center, thick, font=\small},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, color=piblue}
+]
+  \node[st] (u) {Untracked};
+  \node[st, right=1.8cm of u] (s) {Staged};
+  \node[st, right=1.8cm of s] (c) {Committed};
+  \node[st, below=1.2cm of c] (m) {Modified};
+  \draw[arr] (u) -- node[above, font=\scriptsize]{\cmd{git add}} (s);
+  \draw[arr] (s) -- node[above, font=\scriptsize]{\cmd{git commit}} (c);
+  \draw[arr] (c) -- node[right, font=\scriptsize]{editar o arquivo} (m);
+  \draw[arr] (m) -| node[below right, font=\scriptsize, pos=0.25]{\cmd{git add}} (s);
+\end{tikzpicture}
+\end{center}
+
+\subsection{O arquivo \texttt{.gitignore}}
+
+Nem tudo deve entrar no histórico. O arquivo \texttt{.gitignore}, na raiz do projeto, lista o que o Git deve \textbf{ignorar}. Nos projetos da Pi jr, isso é especialmente importante:
+
+\begin{lstlisting}
+# Ambientes virtuais e cache do Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Segredos: NUNCA versionar
+.env
+credenciais.json
+
+# Dados coletados (podem ser grandes e mudam sempre)
+dados/
+*.csv
+
+# Arquivos do sistema e do editor
+.DS_Store
+.vscode/
+\end{lstlisting}
+
+\begin{atencao}
+\textbf{Chaves de API, senhas e tokens jamais devem ir para o Git.} Isso vale especialmente para chatbots e agentes de IA, que usam chaves de serviços pagos. Como o histórico é permanente, uma chave que entrou em um commit continua acessível mesmo depois de apagada do arquivo. Guarde segredos em um arquivo \texttt{.env} e inclua-o no \texttt{.gitignore} \emph{antes} do primeiro commit.
+\end{atencao}
+
+% ------------------------------------------------------------
+\section{Commits e histórico de alterações}
+
+\begin{ideia}
+Um \textbf{commit} é uma fotografia do projeto em um instante, acompanhada de uma mensagem que explica \emph{o que} mudou e \emph{por quê}. O histórico é a sequência dessas fotografias.
+\end{ideia}
+
+\subsection{O ciclo básico: editar, preparar, registrar}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Edite os arquivos normalmente.
+  \item Veja o que mudou: \cmd{git status} (quais arquivos) e \cmd{git diff} (quais linhas).
+  \item Prepare as alterações que quer registrar: \cmd{git add arquivo.py} ou \cmd{git add .} (tudo).
+  \item Registre: \lstinline[style=inl]|git commit -m "mensagem"|.
+\end{enumerate}
+
+\begin{atencao}
+O comando \cmd{git add .} adiciona \emph{tudo} o que mudou na pasta. Antes de usá-lo, confira o \cmd{git status} para ter certeza de que nenhum arquivo indesejado (dados, segredos) será incluído.
+\end{atencao}
+
+\subsection{Consultando o histórico}
+
+\begin{lstlisting}
+git log                      # historico completo
+git log --oneline            # uma linha por commit
+git log --oneline --graph --decorate   # mostra tambem as branches
+\end{lstlisting}
+
+Exemplo de saída de \cmd{git log --oneline}:
+
+\begin{lstlisting}
+a3f9c21 Corrige tratamento de pagina sem resultados
+7be10d4 Adiciona coleta de precos
+c0d2e55 Adiciona estrutura inicial do projeto
+\end{lstlisting}
+
+Cada linha começa com o \textbf{hash} do commit (aqui abreviado): um identificador único que você usa para se referir a ele.
+
+\subsection{Como escrever boas mensagens de commit}
+
+A mensagem é a documentação da mudança. Daqui a três meses, ela será o único jeito de lembrar por que algo foi alterado.
+
+\begin{center}
+\begin{tabular}{@{}p{6.5cm}p{6.5cm}@{}}
+\toprule
+\textcolor{pired}{\textbf{Ruim}} & \textcolor{pigreen}{\textbf{Bom}} \\
+\midrule
+\texttt{mudancas} & \texttt{Adiciona coleta de precos} \\
+\texttt{arrumei o bug} & \texttt{Corrige erro 403 ao raspar pagina inicial} \\
+\texttt{teste} & \texttt{Remove dependencia nao utilizada} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Regras práticas:}
+\begin{itemize}[leftmargin=1.5em]
+  \item Comece com um verbo no presente (``Adiciona'', ``Corrige'', ``Remove'', ``Atualiza'').
+  \item Seja específico e curto (idealmente até 50 caracteres).
+  \item Faça \textbf{commits pequenos e focados}: cada commit deve representar uma única ideia. Um commit que mistura ``novo gráfico no dashboard'' com ``correção do scraper'' é difícil de entender e de desfazer.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Branches e sua importância}
+
+\begin{ideia}
+Uma \textbf{branch} é uma linha independente de desenvolvimento. Ela permite trabalhar em uma funcionalidade nova sem mexer na versão estável do projeto. Quando a funcionalidade está pronta, a branch é \emph{unida} (\textit{merge}) à principal.
+\end{ideia}
+
+\subsection{Uma analogia}
+
+Imagine que a \texttt{main} é o documento oficial do cliente. Em vez de editá-lo diretamente, você tira uma cópia de trabalho (a branch), faz as alterações com calma e, só quando tudo estiver revisado, incorpora as mudanças ao documento oficial. Se a ideia não funcionar, você descarta a cópia e o oficial continua intacto.
+
+\subsection{Por que branches importam nos nossos projetos}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item A \texttt{main} sempre contém uma versão que \textbf{funciona}, que pode ser entregue ou colocada no ar.
+  \item Cada tarefa vive em sua própria branch: \texttt{feature/grafico-vendas}, \texttt{fix/erro-login-scraper}, \texttt{feature/novo-prompt-chatbot}.
+  \item Duas pessoas trabalham em paralelo, cada uma na sua branch, sem se atrapalhar.
+\end{itemize}
+
+\subsection{Visualizando branches}
+
+\begin{center}
+\begin{tikzpicture}[
+  c/.style={circle, draw=piblue, fill=pilight, minimum size=0.9cm, thick, font=\small},
+  f/.style={circle, draw=pigreen, fill=green!8, minimum size=0.9cm, thick, font=\small},
+  arr/.style={-{Stealth[length=2.5mm]}, thick, color=piblue!70}
+]
+  \node[c] (c1) {C1};
+  \node[c, right=1.2cm of c1] (c2) {C2};
+  \node[c, right=1.2cm of c2] (c3) {C3};
+  \node[c, right=4.2cm of c3] (m)  {M};
+  \node[f, above right=0.9cm and 1.2cm of c2] (f1) {F1};
+  \node[f, right=1.2cm of f1] (f2) {F2};
+  \draw[arr] (c2) -- (c1);
+  \draw[arr] (c3) -- (c2);
+  \draw[arr] (f1) -- (c2);
+  \draw[arr] (f2) -- (f1);
+  \draw[arr] (m) -- (c3);
+  \draw[arr] (m) to[bend right=25] (f2);
+  \node[font=\small\bfseries, color=piblue, below=0.15cm of c3] {main};
+  \node[font=\small\bfseries, color=pigreen, above=0.15cm of f1] {feature};
+  \node[font=\scriptsize, color=piblue, below=0.15cm of m] {commit de \textit{merge}};
+\end{tikzpicture}
+\end{center}
+
+Neste esquema, a branch \texttt{feature} nasceu do commit C2. Enquanto \texttt{main} avançou com C3, a \texttt{feature} avançou com F1 e F2. Ao final, o commit M une as duas linhas.
+
+\subsection{Comandos de branch}
+
+\begin{center}
+\begin{tabular}{@{}p{5.6cm}p{8cm}@{}}
+\toprule
+\textbf{Comando} & \textbf{O que faz} \\
+\midrule
+\cmd{git branch} & Lista as branches; a atual aparece com \texttt{*}. \\
+\cmd{git switch -c nova-branch} & Cria a branch \texttt{nova-branch} e já muda para ela. \\
+\cmd{git switch main} & Muda para uma branch existente. \\
+\cmd{git merge nome-da-branch} & Traz para a branch atual as alterações de \texttt{nome-da-branch}. \\
+\cmd{git branch -d nome-da-branch} & Apaga uma branch já unida (limpeza). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{dica}
+O \cmd{git merge} sempre incorpora a branch indicada \emph{na branch em que você está}. Portanto, para levar a \texttt{feature} para a \texttt{main}, primeiro mude para a \texttt{main} (\cmd{git switch main}) e só depois execute \cmd{git merge feature}.
+\end{dica}
+
+\subsection{Dois tipos de merge}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\textit{Fast-forward}:} se a \texttt{main} não avançou desde que a branch foi criada, o Git apenas ``anda'' a \texttt{main} para frente. Não há commit de merge e o histórico fica linear.
+  \item \textbf{Merge com commit de união:} se as duas branches avançaram, o Git cria um novo commit que combina as duas histórias (o commit M da figura).
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Resolução básica de conflitos}
+
+\subsection{O que é um conflito?}
+
+Um \textbf{conflito} acontece quando duas branches alteram \emph{a mesma região do mesmo arquivo} de formas diferentes. O Git não tem como adivinhar qual versão é a correta, então interrompe o merge e pede que \textbf{você decida}.
+
+\begin{ideia}
+Conflito não é erro nem sinal de que você fez algo errado. É uma situação normal do trabalho em equipe: o Git está apenas pedindo uma decisão humana.
+\end{ideia}
+
+\subsection{Como um conflito aparece}
+
+Ao executar o merge, o Git avisa:
+
+\begin{lstlisting}
+Auto-merging config.py
+CONFLICT (content): Merge conflict in config.py
+Automatic merge failed; fix conflicts and then commit the result.
+\end{lstlisting}
+
+E marca o arquivo afetado assim:
+
+\begin{lstlisting}[style=pycode]
+<<<<<<< HEAD
+TIMEOUT = 15
+=======
+TIMEOUT = 30
+>>>>>>> feature/timeout-maior
+\end{lstlisting}
+
+Como ler essas marcações:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Entre \texttt{<<<<<<< HEAD} e \texttt{=======}: a versão da branch em que você está (a que recebe o merge).
+  \item Entre \texttt{=======} e \texttt{>>>>>>>}: a versão da branch que você está trazendo.
+\end{itemize}
+
+\subsection{Passo a passo para resolver}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Execute \cmd{git status} para ver quais arquivos estão em conflito (aparecem como \textit{both modified}).
+  \item Abra cada arquivo em conflito no editor.
+  \item Decida o resultado final: ficar com uma das versões, com a outra, ou combinar as duas.
+  \item \textbf{Apague as marcações} \texttt{<<<<<<<}, \texttt{=======} e \texttt{>>>>>>>}, deixando apenas o código final.
+  \item Salve o arquivo e execute \cmd{git add arquivo}.
+  \item Conclua com \cmd{git commit}. O Git já sugere uma mensagem pronta para o merge.
+\end{enumerate}
+
+\begin{dica}
+Se você se assustar no meio do processo, é possível cancelar tudo e voltar ao estado anterior ao merge com \cmd{git merge --abort}.
+\end{dica}
+
+\begin{atencao}
+Nunca faça commit de um arquivo que ainda contém as marcações \texttt{<<<<<<<}. O código ficará quebrado. Antes do \cmd{git add}, procure por essas marcações no arquivo.
+\end{atencao}
+
+\subsection{Como evitar conflitos}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Faça branches curtas, que duram dias e não semanas.
+  \item Combine com a equipe quem mexe em qual arquivo.
+  \item Faça commits pequenos e frequentes.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Resumo dos comandos essenciais}
+
+\begin{center}
+\begin{tabular}{@{}p{6.3cm}p{7.5cm}@{}}
+\toprule
+\textbf{Comando} & \textbf{Função} \\
+\midrule
+\cmd{git init} & Cria um repositório na pasta atual. \\
+\cmd{git status} & Mostra o estado dos arquivos. \\
+\cmd{git diff} & Mostra as linhas alteradas ainda não preparadas. \\
+\cmd{git add .} & Prepara todas as alterações. \\
+\lstinline[style=inl]|git commit -m "mensagem"| & Registra as alterações preparadas. \\
+\cmd{git log} & Mostra o histórico de commits. \\
+\cmd{git log --oneline --graph} & Histórico resumido, com as branches. \\
+\cmd{git branch} & Lista as branches. \\
+\cmd{git switch -c nova-branch} & Cria uma branch e muda para ela. \\
+\cmd{git switch nome} & Muda de branch. \\
+\cmd{git merge nome} & Une a branch \texttt{nome} à branch atual. \\
+\cmd{git merge --abort} & Cancela um merge em conflito. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+\section{Guia prático}
+
+\begin{pratica}{criando um projeto, commits e branches}
+\textbf{Objetivo:} simular, do zero, o fluxo de trabalho de um projeto de web scraping, usando todos os comandos do capítulo. Faça cada passo no seu terminal e compare com a saída esperada.
+
+\textbf{Tempo estimado:} 30 a 40 minutos.
+\end{pratica}
+
+\subsection*{Passo 1 -- Criar o repositório}
+
+\begin{lstlisting}
+mkdir pi-scraper
+cd pi-scraper
+git init
+git status
+\end{lstlisting}
+
+Saída esperada do último comando:
+
+\begin{lstlisting}
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+\end{lstlisting}
+
+\textbf{O que aconteceu:} a pasta agora é um repositório (existe um \texttt{.git} oculto), mas ainda está vazia e sem histórico.
+
+\subsection*{Passo 2 -- Criar os primeiros arquivos}
+
+Crie, com seu editor, o arquivo \texttt{README.md}:
+
+\begin{lstlisting}
+# pi-scraper
+Projeto de treino de web scraping da Pi jr.
+\end{lstlisting}
+
+E o arquivo \texttt{scraper.py}:
+
+\begin{lstlisting}[style=pycode]
+def coletar():
+    print("Coletando dados...")
+
+coletar()
+\end{lstlisting}
+
+Agora confira:
+
+\begin{lstlisting}
+git status
+\end{lstlisting}
+
+\begin{lstlisting}
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+        scraper.py
+\end{lstlisting}
+
+\textbf{O que aconteceu:} os dois arquivos aparecem como \textit{untracked}, isto é, o Git os viu, mas ainda não os acompanha.
+
+\subsection*{Passo 3 -- Primeiro commit}
+
+\begin{lstlisting}
+git add .
+git status
+git commit -m "Adiciona estrutura inicial do projeto"
+\end{lstlisting}
+
+Após o \cmd{git add .}, o \cmd{git status} mostra os arquivos em \textit{Changes to be committed} (estado \textit{staged}). Após o commit, eles passam ao estado \textit{committed}.
+
+\subsection*{Passo 4 -- Alterar e registrar de novo}
+
+Edite o \texttt{scraper.py}, acrescentando uma função:
+
+\begin{lstlisting}[style=pycode]
+def coletar():
+    print("Coletando dados...")
+
+def salvar(dados):
+    print("Salvando", len(dados), "registros")
+
+coletar()
+salvar([1, 2, 3])
+\end{lstlisting}
+
+\begin{lstlisting}
+git status
+git diff
+git add scraper.py
+git commit -m "Adiciona funcao para salvar dados"
+\end{lstlisting}
+
+O \cmd{git diff} mostra as linhas novas precedidas de \texttt{+} e as removidas precedidas de \texttt{-}. Use-o sempre antes de fazer o commit para revisar o que você está registrando.
+
+\subsection*{Passo 5 -- Consultar o histórico}
+
+\begin{lstlisting}
+git log --oneline
+\end{lstlisting}
+
+Você deve ver dois commits, o mais recente no topo.
+
+\subsection*{Passo 6 -- Trabalhar em uma branch}
+
+Vamos criar uma funcionalidade nova sem mexer na \texttt{main}:
+
+\begin{lstlisting}
+git branch
+git switch -c feature/coleta-precos
+git branch
+\end{lstlisting}
+
+A listagem passa a mostrar as duas branches, com \texttt{*} na \texttt{feature/coleta-precos}. Edite o \texttt{scraper.py}, adicionando ao final do arquivo:
+
+\begin{lstlisting}[style=pycode]
+def coletar_precos():
+    print("Coletando precos...")
+\end{lstlisting}
+
+\begin{lstlisting}
+git add scraper.py
+git commit -m "Adiciona coleta de precos"
+\end{lstlisting}
+
+Agora volte à \texttt{main} e observe:
+
+\begin{lstlisting}
+git switch main
+\end{lstlisting}
+
+Abra o \texttt{scraper.py}: a função \texttt{coletar\_precos} \textbf{desapareceu}. Ela não foi apagada; está guardada na outra branch. O Git trocou os arquivos da pasta para refletir a branch em que você está. Essa é a grande vantagem das branches.
+
+\subsection*{Passo 7 -- Unir a branch (merge)}
+
+Estando na \texttt{main}:
+
+\begin{lstlisting}
+git merge feature/coleta-precos
+git log --oneline --graph --decorate
+git branch -d feature/coleta-precos
+\end{lstlisting}
+
+Como a \texttt{main} não avançou enquanto você trabalhava, o Git faz um \textit{fast-forward}. A função \texttt{coletar\_precos} agora existe na \texttt{main}, e a branch, já unida, pode ser apagada.
+
+\subsection*{Passo 8 -- Provocar e resolver um conflito}
+
+Este passo é intencional: queremos que você veja um conflito acontecer em um ambiente seguro.
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Na \texttt{main}, crie o arquivo \texttt{config.py} com o conteúdo \texttt{TIMEOUT = 10} e registre:
+\begin{lstlisting}
+git add config.py
+git commit -m "Adiciona arquivo de configuracao"
+\end{lstlisting}
+  \item Crie uma branch e altere a mesma linha:
+\begin{lstlisting}
+git switch -c feature/timeout-maior
+\end{lstlisting}
+  Troque o conteúdo para \texttt{TIMEOUT = 30} e registre:
+\begin{lstlisting}
+git add config.py
+git commit -m "Aumenta timeout para 30"
+\end{lstlisting}
+  \item Volte à \texttt{main} e altere \textbf{a mesma linha} de outra forma:
+\begin{lstlisting}
+git switch main
+\end{lstlisting}
+  Troque o conteúdo para \texttt{TIMEOUT = 15} e registre:
+\begin{lstlisting}
+git add config.py
+git commit -m "Aumenta timeout para 15"
+\end{lstlisting}
+  \item Tente unir:
+\begin{lstlisting}
+git merge feature/timeout-maior
+\end{lstlisting}
+  O Git avisa do conflito. Abra o \texttt{config.py}, escolha o valor final (por exemplo, \texttt{TIMEOUT = 30}), apague as marcações e conclua:
+\begin{lstlisting}
+git add config.py
+git commit
+git log --oneline --graph
+\end{lstlisting}
+\end{enumerate}
+
+\begin{dica}
+Repita o Passo 8 uma segunda vez e, desta vez, teste o \cmd{git merge --abort} no meio do conflito. Saber que existe uma saída de emergência tira o medo de conflitos.
+\end{dica}
+
+% ------------------------------------------------------------
+\section{Boas práticas e erros comuns}
+
+\begin{center}
+\begin{tabular}{@{}p{6.2cm}p{7.6cm}@{}}
+\toprule
+\textbf{Situação} & \textbf{O que fazer} \\
+\midrule
+Esqueci de configurar nome e e-mail & Rode os dois comandos \cmd{git config --global} da Seção 1.2. \\
+\texttt{git commit} diz \textit{nothing to commit} & Você não preparou nada: rode \cmd{git add} antes. \\
+Commitei um arquivo que não devia (ex.: dados) & Avise o líder do projeto antes de qualquer outra ação. Se for um segredo (chave de API), considere a chave comprometida e gere outra. \\
+Não sei em qual branch estou & \cmd{git branch} (a atual tem \texttt{*}) ou \cmd{git status}. \\
+O Git não deixa trocar de branch & Há alterações não registradas: faça commit antes de trocar. \\
+Apareceram \texttt{<<<<<<<} no arquivo & Há um merge em conflito: siga a Seção 1.6. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Regras de ouro do time:}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Rode \cmd{git status} com frequência; ele é o seu painel de controle.
+  \item Faça commits pequenos, com mensagens claras.
+  \item Nunca trabalhe direto na \texttt{main}: crie uma branch para cada tarefa.
+  \item Nunca versione segredos nem dados coletados.
+  \item Em caso de dúvida, \textbf{pergunte antes} de executar um comando que você não entende.
+\end{enumerate}
+
+% ------------------------------------------------------------
+\section{Exercícios}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Explique, com suas palavras, a diferença entre Git e GitHub.
+  \item Descreva o caminho que uma alteração percorre desde o diretório de trabalho até o repositório. Que comando move a alteração em cada etapa?
+  \item Por que existe a área de preparação? Dê um exemplo em que ela é útil.
+  \item Um colega escreveu a mensagem de commit ``arrumei umas coisas''. Reescreva-a de forma adequada para um commit que corrige um erro de login em um scraper.
+  \item Por que não devemos versionar o arquivo \texttt{.env}? Que arquivo usamos para impedir isso?
+  \item Você está na branch \texttt{feature/dashboard} e quer levar suas alterações para a \texttt{main}. Escreva a sequência de comandos.
+  \item Explique o que significam as marcações \texttt{<<<<<<<}, \texttt{=======} e \texttt{>>>>>>>} em um arquivo em conflito.
+  \item \textbf{Desafio:} crie um repositório para um projeto de chatbot com um \texttt{.gitignore} adequado, tendo pelo menos três commits e duas branches, uma delas unida com \cmd{git merge}.
+\end{enumerate}
+
+\section{Checklist de aprendizagem}
+
+Marque o que você já consegue fazer sem consultar o material:
+
+\begin{itemize}[label=$\square$, leftmargin=1.8em]
+  \item Instalar e configurar o Git.
+  \item Criar um repositório e interpretar o \cmd{git status}.
+  \item Criar um \texttt{.gitignore} que protege segredos e dados.
+  \item Fazer commits pequenos com boas mensagens.
+  \item Consultar o histórico com \cmd{git log}.
+  \item Criar, trocar e unir branches.
+  \item Resolver um conflito simples de merge.
+\end{itemize}
+
+\end{document}\textit{}

@@ -1,0 +1,52 @@
+site_name: Trainee Git - Pi Júnior
+site_description: Trainee de Versionamento de Código (Git) da diretoria de Projetos da Pi Júnior UFMG
+repo_name: trainee-git
+repo_url: https://github.com/Pijunior-TRAINEE/trainee-git.git
+docs_dir: docs
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Início: index.md
+  - Versionamento de Código (Git):
+      - Visão geral: versionamento/index.md
+      - "Fundamentos, Inicialização e Segurança": versionamento/modulo-01-fundamentos.md
+      - "O Ciclo de Vida dos Arquivos e Commits": versionamento/modulo-02-commits-e-historico.md
+      - "Branches e Ambientes Paralelos": versionamento/modulo-03-branches.md
+      - "Mesclagem (Merge) e Histórico": versionamento/modulo-04-merges.md
+      - "Resolução de Conflitos na Prática": versionamento/modulo-05-resolucao-de-conflitos.md
+      - "Desafio Final: O Ciclo Completo": versionamento/modulo-06-exercicio-final.md
+
+copyright: >
+  Equipe de Projetos — Pi Júnior UFMG
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/book
+      link: https://pijunior-ufmg.github.io/pi-lib/
+      name: Pi-Lib (Base de Conhecimento)
+    - icon: fontawesome/solid/globe
+      link: https://www.pijunior.com.br/
+      name: Site Oficial Pi Júnior
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/pijunior_/
+      name: Instagram @pijunior_
+    - icon: fontawesome/solid/envelope
+      link: mailto:projetos@pijunior.com.br
+      name: E-mail de contato

@@ -1,0 +1,161 @@
+site_name: pi-lib
+site_description: Documentação técnica e guias da Pi Júnior
+site_author: Diretoria de Projetos
+site_url: https://pijunior-ufmg.github.io/pi-lib/
+repo_name: PiJunior-UFMG/pi-lib
+repo_url: https://github.com/PiJunior-UFMG/pi-lib
+edit_uri: edit/master/docs/
+copyright: >
+  Equipe de Projetos — Pi Júnior UFMG
+
+theme:
+  name: material
+  language: pt-BR
+  favicon: imagens/favicon.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Mudar para o modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para o modo claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.instant
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/book
+      link: https://pijunior-ufmg.github.io/pi-lib/
+      name: Pi-Lib (Base de Conhecimento)
+    - icon: fontawesome/solid/globe
+      link: https://www.pijunior.com.br/
+      name: Site Oficial Pi Júnior
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/pijunior_/
+      name: Instagram @pijunior_
+    - icon: fontawesome/solid/envelope
+      link: mailto:projetos@pijunior.com.br
+      name: E-mail de contato
+
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  # Fórmulas: \(...\) no texto e $$...$$ em linha própria. O $ simples fica livre para R$ e variáveis do Bash.
+  - pymdownx.arithmatex:
+      generic: true
+      inline_syntax: [round]
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Início: index.md
+  - Fundamentos:
+      - Lógica de Programação: fundamentos/logica-programacao.md
+      - "Python: Fundamentos": fundamentos/python.md
+      - "Desenvolvimento Web: HTML e CSS": fundamentos/html-css.md
+      - "Desenvolvimento Web: JavaScript": fundamentos/javascript.md
+      - "Estatística: R": fundamentos/r.md
+  - Ferramentas:
+      - Versionamento e colaboração:
+          - "Git: Fundamentos": tools/git.md
+          - "Conectar ao GitHub (SSH e HTTPS)": tools/conexao-HTTPS-vs-SSH.md
+          - "GitHub: Colaboração e Code Review": tools/github.md
+      - Contêineres e deploy:
+          - Docker: tools/docker.md
+          - Docker Compose: tools/docker-compose.md
+          - Docker Hub: tools/dockerhub.md
+      - Desenvolvimento e depuração:
+          - WSL no Windows: tools/wsl-windows.md
+          - Terminal Bash: tools/terminal-bash.md
+          - VS Code: tools/vscode.md
+          - Notebooks Jupyter (Colab e VS Code): tools/jupyter-notebook.md
+          - Chrome DevTools: tools/devtools.md
+      - Ambientes e dependências:
+          - Ambientes virtuais Python e uv: tools/python-uv.md
+      - Documentação:
+          - MkDocs: tools/docs.md
+          - Como documentar POCs: tools/documentar-pocs.md
+      - Inteligência artificial:
+          - Engenharia de contexto, skills e agentes: tools/agentes-skills-llm.md
+  - Aprofundamento:
+      - aprofundamento/index.md
+      - Inteligência artificial:
+          - Como escolher a solução: aprofundamento/ia/escolher-a-solucao.md
+          - Fundamentos de LLM: aprofundamento/ia/fundamentos-de-llm.md
+          - Extração e pipelines: aprofundamento/ia/extracao-e-pipelines.md
+          - RAG: aprofundamento/ia/rag.md
+          - Memória em conversas: aprofundamento/ia/memoria-em-conversas.md
+          - Agentes e orquestração: aprofundamento/ia/agentes.md
+          - Arquitetura de um assistente: aprofundamento/ia/arquitetura-de-assistentes.md
+          - Ranking com rodízio: aprofundamento/ia/ranking-com-rodizio.md
+          - Operação de automações: aprofundamento/ia/operacao-de-automacoes.md
+          - Avaliação de sistemas com LLM: aprofundamento/ia/avaliacao-de-sistemas-com-llm.md
+          - Suíte de testes com pytest: aprofundamento/ia/suite-de-testes-llm.md
+      - Dados:
+          - aprofundamento/dados/index.md
+          - Introdução à Ciência de Dados: aprofundamento/dados/introducao.md
+          - "Pandas: manipulação, limpeza e filtragem": aprofundamento/dados/pandas.md
+          - Visualização de dados: aprofundamento/dados/visualizacao.md
+          - Probabilidade: aprofundamento/dados/probabilidade.md
+          - Amostragem e distribuições: aprofundamento/dados/amostragem.md
+          - Intervalos de confiança: aprofundamento/dados/intervalos-de-confianca.md
+          - Testes de hipótese e p-valor: aprofundamento/dados/testes-de-hipotese.md
+          - "Estudo de caso: campanha comercial": aprofundamento/dados/diagnostico-de-campanha.md
+  - Projetos Conceito:
+      - Chatbots - Pi Importadora:
+          - Visão geral: poc/piimportadora/index.md
+          - Webhook e estados: poc/piimportadora/webhook-e-estados.md
+          - Tratamento com IA: poc/piimportadora/tratamento-com-ia.md
+          - Dados e dashboard: poc/piimportadora/dados-e-dashboard.md
+      - Extração de dados - Pi Delivery:
+          - Visão geral: poc/pidelivery/index.md
+          - Engenharia reversa e bloqueios: poc/pidelivery/engenharia-reversa.md
+          - "Via A: Automação em lote": poc/pidelivery/automacao-em-lote.md
+          - "Via B: Proxy no navegador": poc/pidelivery/proxy-navegador.md
+          - "Via C: Sessão assistida": poc/pidelivery/sessao-assistida.md
+          - ETL: poc/pidelivery/etl.md
+          - Tratamento com IA: poc/pidelivery/tratamento-com-ia.md
+      - Automação de documentos - Pi Editais:
+          - Visão geral: poc/pieditais/index.md
+          - Extração de texto do PDF: poc/pieditais/extracao-de-pdf.md
+          - Tratamento com IA: poc/pieditais/tratamento-com-ia.md
+          - Revisão e geração do PDF: poc/pieditais/revisao-e-geracao.md
