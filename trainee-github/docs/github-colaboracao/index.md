@@ -15,4 +15,8 @@ Uma base sólida em colaboração na nuvem, sem enrolação: cinco módulos curt
 | 5 | [Code review e README](modulo-05-code-review-documentacao.md) | Revisar com respeito e documentar | 1h05 |
 | 6 | [Desafio final: o ciclo completo](modulo-06-exercicio-final.md) | Fazer tudo isso em equipe | 1h05 |
 
+!!! warning "Nesta trilha existem dois tipos de Pull Request"
+    - **De treino:** issues, quadro e PRs dos desafios ficam **no seu fork**. O destino do PR é a `main` do seu fork.
+    - **De entrega:** um por módulo. É o único que vai para o repositório **oficial**, e altera só a sua pasta em `entregas/`.
+
 Bora começar? Vá para o [módulo 1](modulo-01-fundamentos.md). Depois do módulo 6, siga para a trilha de [Kanban](https://pijunior-trainee.github.io/trainee-kanban/).

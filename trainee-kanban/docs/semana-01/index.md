@@ -15,4 +15,6 @@ Uma base sólida em Scrum e Kanban, sem enrolação: cinco módulos curtos e, no
 | 5 | [Do pedido do cliente ao backlog](modulo-05-do-pedido-ao-backlog.md) | Transformar uma conversa em tarefas | 1h40 a 1h55 |
 | 6 | [Exercício final: simulação Pijunópolis](modulo-06-simulacao-pijunopolis.md) | Fazer tudo isso com uma cliente fictícia | 1h10 a 1h40 |
 
-Bora começar? Vá para o [módulo 1](modulo-01-fundamentos-do-agil.md). Para relembrar o fork e o Pull Request, veja [como entregar](entrega.md).
+**Antes de cada desafio,** confira se você consegue explicar o mapa do módulo com as suas palavras, se o ambiente está funcionando e se sabe onde consultar a documentação oficial.
+
+Bora começar? Vá para o [módulo 1](modulo-01-fundamentos-do-agil.md). Para relembrar o fork e o Pull Request, veja [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/).

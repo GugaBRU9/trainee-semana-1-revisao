@@ -119,7 +119,7 @@ Como priorizar um backlog quando o prazo é fixo e o orçamento é enxuto, e que
 
 ## 4. Entrega
 
-As stories, o backlog, o Sprint Goal, o quadro e a DoD vão em `entregaveis/`, e a nota em `docs/nota-m06.md`, dentro de `entregas/<seu-nome>/kanban/modulo-06/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](entrega.md).
+As stories, o backlog, o Sprint Goal, o quadro e a DoD vão em `entregaveis/`, e a nota em `docs/nota-m06.md`, dentro de `entregas/<seu-nome>/kanban/modulo-06/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "incluí no backlog algo que a cliente não pediu; procurei a fala na transcrição e não achei".
 
 - [ ] Cada User Story pode ser ligada a um trecho da transcrição.
 - [ ] A ordem do backlog está justificada e respeita o pedido explícito da cliente (simples e rápido).

@@ -30,7 +30,7 @@ flowchart TB
 | Pull Request (PR) | O pedido para a equipe revisar o seu trabalho e juntá-lo ao repositório oficial. |
 | Merge | O momento em que o pedido é aceito e o seu trabalho entra no repositório oficial. |
 
-Não precisa decorar: as trilhas de Git e de GitHub, logo depois do nivelamento, explicam cada uma com calma.
+Não precisa decorar: as trilhas de Git e de GitHub explicam cada uma com calma.
 
 ## Antes de começar
 
@@ -149,7 +149,7 @@ git branch -d feat/treino-<seu-usuario>
 - [ ] O seu arquivo está na pasta `participantes/` do repositório oficial.
 - [ ] A sua `main` local está atualizada e a branch do treino foi apagada.
 
-**Próximo passo:** volte ao [nivelamento inicial](https://github.com/Pijunior-TRAINEE#nivelamento-inicial) e siga para Python com `uv`. Depois, comece pela trilha de [Git](https://pijunior-trainee.github.io/trainee-git/). Nas trilhas, o fluxo é o mesmo; só mudam a pasta e o nome da branch.
+**Próximo passo:** volte ao [nivelamento inicial](https://github.com/Pijunior-TRAINEE#nivelamento-inicial) e siga para Python com `uv`. Depois, comece a primeira trilha da [jornada](https://github.com/Pijunior-TRAINEE#nossa-jornada). Nas trilhas, o fluxo é o mesmo; só mudam a pasta e o nome da branch.
 
 ## Se algo der errado
 

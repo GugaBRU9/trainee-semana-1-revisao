@@ -40,7 +40,7 @@ Siga a ordem. Se já domina uma etapa, confira apenas a última coluna.
 | 5 | [Conectar ao GitHub](https://pijunior-ufmg.github.io/pi-lib/tools/conexao-HTTPS-vs-SSH/) com chave SSH | `ssh -T git@github.com` responde com o seu usuário |
 | 6 | **Primeiro Pull Request** no [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino) | Seu PR aparece como **Merged** |
 | 7 | [Python com uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/), seções 5 a 7 | `uv --version` mostra a versão instalada |
-| 8 | [Docker](https://pijunior-ufmg.github.io/pi-lib/tools/docker/) (no macOS, use o [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/)) | `docker run hello-world` e `docker compose version` funcionam |
+| 8 | [Docker](https://pijunior-ufmg.github.io/pi-lib/tools/docker/) e [instalação no Ubuntu](https://docs.docker.com/engine/install/ubuntu/) (no macOS, use o [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/)) | `docker run hello-world` e `docker compose version` funcionam |
 
 **Está começando a programar?** Leia também [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/) e [Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/), e faça os [exercícios de nivelamento](https://pijunior-trainee.github.io/trainee-python/nivelamento/). Eles usam um notebook no navegador; veja como funciona em [Notebooks Jupyter](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/).
 
@@ -144,7 +144,7 @@ As trilhas cobrem os fundamentos. O aprofundamento fica na [Pi lib](https://piju
 4. Abra um **Pull Request** para a `main` do repositório oficial.
 5. Responda à revisão e faça os ajustes pedidos.
 
-O caminho exato da pasta e o nome da branch estão em cada módulo.
+O passo a passo com prints, o modelo da nota e os critérios estão em [como entregar uma atividade](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/), na Pi lib. O caminho exato da pasta e o nome da branch estão em cada módulo.
 
 > [!WARNING]
 > Os repositórios são públicos. Nunca envie senhas, chaves de API, arquivos `.env` ou dados pessoais.

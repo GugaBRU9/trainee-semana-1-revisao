@@ -36,7 +36,7 @@ nav:
       - "4. Pull Requests": github-colaboracao/modulo-04-pull-requests.md
       - "5. Code review e README": github-colaboracao/modulo-05-code-review-documentacao.md
       - "6. Desafio final": github-colaboracao/modulo-06-exercicio-final.md
-  - "Como entregar e modelo da nota": entrega.md
+  - "Como entregar (Pi lib)": https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG

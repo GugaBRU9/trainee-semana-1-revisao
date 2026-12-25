@@ -36,7 +36,7 @@ nav:
       - "4. Unindo Scrum e Kanban": semana-01/modulo-04-unindo-scrum-e-kanban.md
       - "5. Do pedido do cliente ao backlog": semana-01/modulo-05-do-pedido-ao-backlog.md
       - "6. Exercício final: Pijunópolis": semana-01/modulo-06-simulacao-pijunopolis.md
-  - "Como entregar e modelo da nota": semana-01/entrega.md
+  - "Como entregar (Pi lib)": https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG

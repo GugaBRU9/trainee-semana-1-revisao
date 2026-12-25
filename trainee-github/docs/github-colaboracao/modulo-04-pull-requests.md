@@ -139,7 +139,7 @@ A entrega vai em `entregas/<seu-nome>/github/modulo-04/`, com a nota em `docs/no
 
 - `links.md`: link do PR aberto no seu fork, com `Closes #...`.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](../entrega.md).
+Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "abri o PR de treino no repositório oficial; li o *base repository* e troquei para o meu fork".
 
 - [ ] O PR está aberto, da minha branch para a `main` do meu fork.
 - [ ] A lateral mostra a issue em *Development* e pelo menos um *Reviewer*.

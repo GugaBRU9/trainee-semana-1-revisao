@@ -12,7 +12,7 @@ Acesse o conteúdo formatado online: **[trainee-kanban](https://pijunior-trainee
 
 Você **não** deve alterar os arquivos dentro de `docs/` (material didático). Todas as suas entregas ficam isoladas na sua pasta pessoal em `entregas/`.
 
-O passo a passo com prints, o modelo da nota e os critérios estão em [**como entregar**](https://pijunior-trainee.github.io/trainee-kanban/semana-01/entrega/). Abaixo vai o resumo. Primeira vez com fork e Pull Request? Faça antes o [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
+O passo a passo com prints, o modelo da nota e os critérios estão em [**como entregar**](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Abaixo vai o resumo. Primeira vez com fork e Pull Request? Faça antes o [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
 
 ### Padrão de entregas
 

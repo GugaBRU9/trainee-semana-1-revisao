@@ -12,7 +12,7 @@ Acesse o conteúdo formatado online: **[trainee-github](https://pijunior-trainee
 
 Você **não** deve alterar os arquivos dentro de `docs/` (material didático). Todas as suas entregas ficam isoladas na sua pasta pessoal em `entregas/`.
 
-O passo a passo com prints, o modelo da nota e os critérios estão em [**como entregar**](https://pijunior-trainee.github.io/trainee-github/entrega/). Abaixo vai o resumo. Primeira vez com fork e Pull Request? Faça antes o [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
+O passo a passo com prints, o modelo da nota e os critérios estão em [**como entregar**](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Abaixo vai o resumo. Primeira vez com fork e Pull Request? Faça antes o [pi-treino](https://github.com/Pijunior-TRAINEE/pi-treino).
 
 ### Padrão de entregas
 
@@ -101,7 +101,6 @@ O conteúdo de base (Git, GitHub, Python, lógica, `uv`, Docker, MkDocs…) fica
 ├── .github/                  # Workflows de CI/Pages e template de Pull Request (entregas)
 ├── docs/                     # Material didático publicado no GitHub Pages (não alterar nas entregas)
 │   ├── index.md
-│   ├── entrega.md            # Como entregar, modelo da nota e critérios
 │   ├── assets/               # Prints usados nos módulos
 │   └── github-colaboracao/   # GitHub e Colaboração (módulos 01 a 06)
 ├── entregas/                 # Exclusivo para as entregas dos trainees via Fork + PR

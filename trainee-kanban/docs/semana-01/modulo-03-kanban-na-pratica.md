@@ -137,7 +137,7 @@ Como se escolhe o limite de WIP de uma coluna, e o que acontece com o fluxo quan
 
 ## 5. Entrega
 
-O registro do quadro vai em `entregaveis/` e a nota em `docs/nota-m03.md`, dentro de `entregas/<seu-nome>/kanban/modulo-03/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](entrega.md).
+O registro do quadro vai em `entregaveis/` e a nota em `docs/nota-m03.md`, dentro de `entregas/<seu-nome>/kanban/modulo-03/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o meu quadro abriu cheio de itens que eu não criei; deixei marcada a opção de importar do repositório".
 
 - [ ] As colunas têm nomes que representam etapas do fluxo.
 - [ ] O limite de WIP está declarado, e nenhum momento registrado o ultrapassa.

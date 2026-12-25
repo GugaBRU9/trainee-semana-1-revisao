@@ -104,7 +104,7 @@ Em que situações a cascata ainda é uma escolha defensável, e que sinais most
 
 ## 4. Entrega
 
-O diagnóstico vai em `entregaveis/` e a nota em `docs/nota-m01.md`, dentro de `entregas/<seu-nome>/kanban/modulo-01/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](entrega.md).
+O diagnóstico vai em `entregaveis/` e a nota em `docs/nota-m01.md`, dentro de `entregas/<seu-nome>/kanban/modulo-01/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "classifiquei o meu projeto como ágil só porque era rápido; reli os valores: ninguém deu feedback antes do fim".
 
 - [ ] O diagnóstico diz, com evidências, se o projeto foi mais cascata ou mais ágil.
 - [ ] O momento do primeiro feedback real está identificado.

@@ -15,4 +15,7 @@ Uma base sólida em Git, de forma prática e sem enrolação: cinco módulos cur
 | 5 | [Resolução de conflitos](modulo-05-resolucao-de-conflitos.md) | Resolver sem pânico quando duas versões se chocam | 35 min |
 | 6 | [Desafio final: o ciclo completo](modulo-06-exercicio-final.md) | Fazer tudo isso sozinho | 1h10 |
 
+!!! warning "O repositório do exercício fica fora do seu fork"
+    Os desafios pedem `git init` e vários commits. Faça tudo em uma pasta de treino, como `~/treino-git-m01/`. Uma pasta `.git` dentro de `entregas/` quebra o PR. Para entregar, copie para `entregaveis/` só as evidências em texto.
+
 Bora começar? Vá para o [módulo 1](modulo-01-fundamentos.md). Depois do módulo 6, siga para a trilha de [GitHub](https://pijunior-trainee.github.io/trainee-github/).

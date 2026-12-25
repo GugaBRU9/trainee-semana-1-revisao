@@ -17,7 +17,7 @@ Todo módulo tem o mesmo formato nas três trilhas da semana 1 (Git, GitHub e Ka
 
 ## Como entregar
 
-Cada módulo rende uma entrega que **você mesmo cria**, na sua pasta em `entregas/`, por Pull Request. O passo a passo, o modelo da nota e os critérios estão em [como entregar](entrega.md). Nunca edite os arquivos de `docs/`.
+Cada módulo rende uma entrega que **você mesmo cria**, na sua pasta em `entregas/`, por Pull Request. O passo a passo, o modelo da nota e os critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Nunca edite os arquivos de `docs/`.
 
 ## Escada de ajuda
 
@@ -41,4 +41,3 @@ O conteúdo de base (Git, GitHub, Python, lógica, `uv`, Docker, MkDocs e outros
 
 - **Terminais:** saída real dos comandos em um Ubuntu 24.04, em um repositório de exemplo.
 - **VS Code:** adaptada da [documentação do VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview), © Microsoft, [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). Marcações nossas.
-- **GitHub, em "como entregar":** adaptadas da [documentação do GitHub](https://docs.github.com/pt), © GitHub, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com marcações nossas.

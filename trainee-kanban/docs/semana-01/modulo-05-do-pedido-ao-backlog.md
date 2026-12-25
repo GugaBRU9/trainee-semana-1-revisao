@@ -108,7 +108,7 @@ Como saber se uma User Story é pequena o bastante para caber em uma sprint, e o
 
 ## 4. Entrega
 
-O preparo do projeto vai em `entregaveis/` e a nota em `docs/nota-m05.md`, dentro de `entregas/<seu-nome>/kanban/modulo-05/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](entrega.md).
+O preparo do projeto vai em `entregaveis/` e a nota em `docs/nota-m05.md`, dentro de `entregas/<seu-nome>/kanban/modulo-05/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "escrevi uma story que descrevia a tecnologia, e não o valor; ela não passou no V do INVEST".
 
 - [ ] As perguntas do roteiro cobrem problema, decisão, situação atual, restrições e processo de trabalho.
 - [ ] Cada User Story descreve valor para quem usa, e não uma tarefa técnica.

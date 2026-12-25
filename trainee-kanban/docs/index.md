@@ -17,7 +17,7 @@ Todo módulo tem o mesmo formato nas três trilhas da semana 1 (Git, GitHub e Ka
 
 ## Como entregar
 
-Cada módulo rende uma entrega que **você mesmo cria** (a nota e os artefatos do desafio, como diagnóstico, quadro ou prints), na sua pasta em `entregas/`, por Pull Request. Você tem autonomia para organizar o conteúdo, documentando o raciocínio e não só o resultado. O passo a passo, o modelo da nota e os critérios estão em [como entregar](semana-01/entrega.md). Nunca edite os arquivos de `docs/`.
+Cada módulo rende uma entrega que **você mesmo cria** (a nota e os artefatos do desafio, como diagnóstico, quadro ou prints), na sua pasta em `entregas/`, por Pull Request. Você tem autonomia para organizar o conteúdo, documentando o raciocínio e não só o resultado. O passo a passo, o modelo da nota e os critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Nunca edite os arquivos de `docs/`.
 
 ## Escada de ajuda
 
@@ -35,4 +35,4 @@ Ao travar, percorra a escada na ordem e registre suas dúvidas:
 
 ## Sobre as imagens
 
-Os prints do GitHub são capturas do próprio site, em dezembro de 2026, em um quadro de exemplo. Os da página "como entregar" são adaptados da [documentação do GitHub](https://docs.github.com/pt), © GitHub, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com marcações nossas.
+Os prints do GitHub são capturas do próprio site, em dezembro de 2026, em um quadro de exemplo.

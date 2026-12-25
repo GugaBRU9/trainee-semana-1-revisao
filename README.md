@@ -1,14 +1,14 @@
 # Revisão da semana 1 do trainee
 
-Rascunho da minha proposta para a semana 1 do trainee de Projetos da Pi Júnior. O conteúdo continua o mesmo; mudam a ordem e a forma, para funcionar com quem nunca programou. **Nada daqui foi enviado ao repositório oficial.**
+Rascunho da minha proposta para a semana 1 do trainee de Projetos da Pi Júnior. O conteúdo continua o mesmo; mudam a ordem e a forma, para funcionar com quem nunca programou. **Cada parte virou um Pull Request separado,** para aceitar ou recusar sem depender das outras. A exceção é o da Pi lib: os links das trilhas e da página inicial precisam dele.
 
 ## O que foi feito e por quê
 
 - **Git antes de Kanban.** Kanban abria a semana e já cobrava fork e Pull Request, que só GitHub explicava.
 - **Guia visual de instalação, com 19 prints.** Era um guia em texto para cada ferramenta.
 - **Comandos iguais do começo ao fim.** Alguns falhavam ou contradiziam o nivelamento.
-- **39% menos texto, com 53 prints e 17 diagramas.** Os módulos não tinham nenhuma imagem.
-- **Uma página de entrega por trilha, com exemplos prontos.** As regras se repetiam em todo módulo.
+- **39% menos texto, com 52 prints e 17 diagramas.** Os módulos não tinham nenhuma imagem.
+- **Uma página de entrega só, na Pi lib, com exemplos prontos.** As regras se repetiam em todo módulo.
 
 ## Prioridades
 
@@ -26,13 +26,13 @@ Com 18 notas e 18 Pull Requests, estimo de 26 a 29 horas, e o programa promete d
 
 ## Onde está cada coisa
 
-| Pasta | O que é | Comece por |
-|---|---|---|
-| `pagina-inicial/` | Página inicial da organização | [README](pagina-inicial/profile/README.md) |
-| `pi-lib/` | Pi lib, com o guia de instalação | [Guia visual](pi-lib/docs/tools/instalacao-visual.md) |
-| `pi-treino/` | Primeiro fork e Pull Request | [README](pi-treino/README.md) |
-| `trainee-git/` | Trilha de Git | [Módulos](trainee-git/docs/versionamento/index.md) |
-| `trainee-github/` | Trilha de GitHub | [Módulos](trainee-github/docs/github-colaboracao/index.md) |
-| `trainee-kanban/` | Trilha de Kanban | [Módulos](trainee-kanban/docs/semana-01/index.md) |
+| Pasta | O que é | Comece por | Pull Request |
+|---|---|---|---|
+| `pagina-inicial/` | Página inicial da organização | [README](pagina-inicial/profile/README.md) | [nº 4](https://github.com/Pijunior-TRAINEE/.github/pull/4) |
+| `pi-lib/` | Pi lib, com o guia de instalação e a entrega | [Guia visual](pi-lib/docs/tools/instalacao-visual.md) e [como entregar](pi-lib/docs/tools/como-entregar.md) | [nº 9](https://github.com/PiJunior-UFMG/pi-lib/pull/9) |
+| `pi-treino/` | Primeiro fork e Pull Request | [README](pi-treino/README.md) | [nº 1](https://github.com/Pijunior-TRAINEE/pi-treino/pull/1) |
+| `trainee-git/` | Trilha de Git | [Módulos](trainee-git/docs/versionamento/index.md) | [nº 5](https://github.com/Pijunior-TRAINEE/trainee-git/pull/5) |
+| `trainee-github/` | Trilha de GitHub | [Módulos](trainee-github/docs/github-colaboracao/index.md) | [nº 3](https://github.com/Pijunior-TRAINEE/trainee-github/pull/3) |
+| `trainee-kanban/` | Trilha de Kanban | [Módulos](trainee-kanban/docs/semana-01/index.md) | [nº 3](https://github.com/Pijunior-TRAINEE/trainee-kanban/pull/3) |
 
-**Para ver o antes e o depois,** abra os *commits*: o primeiro é o material original, e o segundo é a proposta.
+**Para ver o antes e o depois,** abra os *commits*: o primeiro é o material original, o segundo é a proposta e o terceiro leva "como entregar" para a Pi lib.
