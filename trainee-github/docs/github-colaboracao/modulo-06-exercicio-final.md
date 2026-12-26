@@ -153,7 +153,7 @@ git switch -c feat/github-m06-<seu-nome> upstream/main
 git restore --source main -- entregas/<seu-nome>/github/modulo-06
 ```
 
-Título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o programa parou de funcionar depois que mudei as pastas; a última linha do erro dizia qual arquivo ele não achava".
+Título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o programa parou de funcionar depois que mudei as pastas; a última linha do erro dizia qual arquivo ele não achava".
 
 - [ ] A issue, no meu fork, foi **fechada** sozinha pelo merge do PR.
 - [ ] O verificador termina com `RESULTADO: projeto organizado corretamente.`

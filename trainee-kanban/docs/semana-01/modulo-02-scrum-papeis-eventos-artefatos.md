@@ -118,7 +118,7 @@ Por que o Scrum evita mudar o escopo no meio da sprint, e o que o time pode faze
 
 ## 4. Entrega
 
-O mapa vai em `entregaveis/` e a nota em `docs/nota-m02.md`, dentro de `entregas/<seu-nome>/kanban/modulo-02/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "confundi a Review com a Retrospective; voltei à tabela: uma olha o produto, a outra olha o time".
+O mapa vai em `entregaveis/` e a nota em `docs/nota-m02.md`, dentro de `entregas/<seu-nome>/kanban/modulo-02/`. Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "confundi a Review com a Retrospective; voltei à tabela: uma olha o produto, a outra olha o time".
 
 - [ ] As três responsabilidades têm um responsável.
 - [ ] Os cinco eventos têm dia, duração e fonte.

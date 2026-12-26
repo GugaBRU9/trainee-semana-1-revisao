@@ -112,7 +112,7 @@ A entrega vai em `entregas/<seu-nome>/github/modulo-03/`, com a nota em `docs/no
 
 - `links.md`: link da issue e do quadro, ambos na sua conta.
 
-Na nota, conte como estruturou a issue, como moveu o cartão e qual comando criou a branch. Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "a aba **Issues** não aparecia no meu fork; ela vem desativada; liguei em *Settings*".
+Na nota, conte como estruturou a issue, como moveu o cartão e qual comando criou a branch. Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "a aba **Issues** não aparecia no meu fork; ela vem desativada; liguei em *Settings*".
 
 - [ ] A issue existe, com descrição estruturada, etiqueta e responsável.
 - [ ] O cartão aparece no quadro, na coluna *In Progress* ou equivalente.

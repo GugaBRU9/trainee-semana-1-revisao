@@ -145,7 +145,7 @@ A entrega vai em `entregas/<seu-nome>/github/modulo-05/`, com a nota em `docs/no
 
 - `links.md`: link da sua revisão no PR do colega e do PR do seu `README.md`.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "comentei nas linhas, mas o colega não via nada; a revisão estava pendente; faltava enviá-la no fim".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "comentei nas linhas, mas o colega não via nada; a revisão estava pendente; faltava enviá-la no fim".
 
 - [ ] A minha revisão aparece na linha do tempo do PR de um colega.
 - [ ] O `README.md` tem as cinco seções e os comandos em blocos copiáveis.
