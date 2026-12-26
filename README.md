@@ -2,6 +2,8 @@
 
 Rascunho da minha proposta para a semana 1 do trainee de Projetos da Pi Júnior. O conteúdo continua o mesmo; mudam a ordem e a forma, para funcionar com quem nunca programou. **Cada parte virou um Pull Request separado,** para aceitar ou recusar sem depender das outras. A exceção é o da Pi lib: os links das trilhas e da página inicial precisam dele.
 
+> **Novo:** a troca da avaliação por níveis pelo retorno por completude, nas oito trilhas e na Pi lib, está em demonstração no [PR nº 1 deste repositório](https://github.com/GugaBRU9/trainee-semana-1-revisao/pull/1).
+
 ## O que foi feito e por quê
 
 - **Git antes de Kanban.** Kanban abria a semana e já cobrava fork e Pull Request, que só GitHub explicava.
@@ -35,4 +37,6 @@ Com 18 notas e 18 Pull Requests, estimo de 26 a 29 horas, e o programa promete d
 | `trainee-github/` | Trilha de GitHub | [Módulos](trainee-github/docs/github-colaboracao/index.md) | [nº 3](https://github.com/Pijunior-TRAINEE/trainee-github/pull/3) |
 | `trainee-kanban/` | Trilha de Kanban | [Módulos](trainee-kanban/docs/semana-01/index.md) | [nº 3](https://github.com/Pijunior-TRAINEE/trainee-kanban/pull/3) |
 
-**Para ver o antes e o depois,** abra os *commits*: o primeiro é o material original, o segundo é a proposta e o terceiro leva "como entregar" para a Pi lib.
+As pastas `trainee-python/`, `trainee-SQL/`, `trainee-dados/`, `trainee-web/` e `trainee-ia/` são o material original, só para comparar com o PR nº 1. A pasta `pi-lib/` já inclui o que foi aceito no oficial.
+
+**Para ver o antes e o depois,** abra os *commits*: o primeiro é o material original, o segundo é a proposta o terceiro leva "como entregar" para a Pi lib e o quarto traz os originais das outras trilhas.
