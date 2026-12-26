@@ -105,7 +105,7 @@ A entrega vai em `entregas/<seu-nome>/github/modulo-01/`, com a nota em `docs/no
 - `remotes.txt`: saída de `git remote -v`, com `origin` e `upstream`;
 - `historico.txt`: saída de `git log --oneline -n 5`.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "clonei o repositório oficial em vez do meu fork; o `git remote -v` mostrava `Pijunior-TRAINEE` no `origin`".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "clonei o repositório oficial em vez do meu fork; o `git remote -v` mostrava `Pijunior-TRAINEE` no `origin`".
 
 - [ ] A pasta `trainee-github` existe no meu computador e tem a pasta oculta `.git`.
 - [ ] O `git remote -v` mostra `origin` no **meu fork** e `upstream` em `Pijunior-TRAINEE/trainee-github`, com *fetch* e *push* em cada um.

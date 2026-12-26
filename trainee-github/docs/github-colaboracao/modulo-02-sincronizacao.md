@@ -105,7 +105,7 @@ A entrega vai em `entregas/<seu-nome>/github/modulo-02/`, com a nota em `docs/no
 - `branches.txt`: saída de `git branch -a` depois do `fetch`;
 - `sincronizacao.txt`: saídas do `git fetch` e do `git pull` do exercício.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o meu `push` foi recusado com *fetch first*; eu tinha editado pelo site; rodei `git pull` e enviei de novo".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o meu `push` foi recusado com *fetch first*; eu tinha editado pelo site; rodei `git pull` e enviei de novo".
 
 - [ ] A minha branch aparece no seletor de branches do GitHub.
 - [ ] A edição feita no navegador aparece no meu editor.

@@ -111,7 +111,7 @@ Como um time decide o que entra na sua Definition of Done, e o que muda quando e
 
 ## 4. Entrega
 
-O registro do quadro vai em `entregaveis/` e a nota em `docs/nota-m04.md`, dentro de `entregas/<seu-nome>/kanban/modulo-04/`. Branch, título do PR, modelo da nota e critérios de avaliação estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "escrevi uma DoD que ninguém conseguiria conferir: 'ficar bom'; tentei aplicá-la a um cartão e não soube responder sim ou não".
+O registro do quadro vai em `entregaveis/` e a nota em `docs/nota-m04.md`, dentro de `entregas/<seu-nome>/kanban/modulo-04/`. Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "escrevi uma DoD que ninguém conseguiria conferir: 'ficar bom'; tentei aplicá-la a um cartão e não soube responder sim ou não".
 
 - [ ] Cada coluna do quadro representa uma etapa do fluxo.
 - [ ] A DoD tem pelo menos 4 critérios que outra pessoa consegue verificar sem perguntar ao autor.
